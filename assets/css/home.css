@@ -877,6 +877,9 @@ html[data-lang="si"] .hero-title {
   .hero-section {
     height: clamp(560px, 84vh, 660px);
   }
+  .hero-slide-overlay {
+    background: linear-gradient(180deg, rgba(11, 11, 13, 0.72) 0%, rgba(11, 11, 13, 0.56) 45%, rgba(11, 11, 13, 0.88) 100%);
+  }
   .hero-kicker {
     font-size: 0.68rem;
     letter-spacing: 0.12em;

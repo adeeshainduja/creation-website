@@ -687,6 +687,12 @@
   object-fit: cover;
 }
 
+.project-hero-media--contain img {
+  object-fit: contain;
+  object-position: center;
+  background: var(--midnight);
+}
+
 .project-meta-strip {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
