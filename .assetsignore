@@ -1,0 +1,8 @@
+tools/
+Images/
+Codebase/
+Mali Creation.pdf
+Mali_Creation_Portfolio.pdf
+*.py
+wrangler.jsonc
+.git/

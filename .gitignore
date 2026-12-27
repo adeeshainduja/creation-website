@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.wrangler/
+tools/
+Codebase/
+Images/
+assets/images/original/
+Mali Creation.pdf
+Mali_Creation_Portfolio.pdf
+*.zip
