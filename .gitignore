@@ -6,8 +6,9 @@ Thumbs.db
 .wrangler/
 tools/
 Codebase/
-Images/
+/Images/
 assets/images/original/
 Mali Creation.pdf
 Mali_Creation_Portfolio.pdf
 *.zip
+/assets/images/logo/*.pdf

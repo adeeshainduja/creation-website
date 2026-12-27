@@ -1,8 +1,10 @@
 tools/
-Images/
+/Images/
 Codebase/
 Mali Creation.pdf
 Mali_Creation_Portfolio.pdf
 *.py
 wrangler.jsonc
 .git/
+/assets/images/original/
+/assets/images/logo/*.pdf
