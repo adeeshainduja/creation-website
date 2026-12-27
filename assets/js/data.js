@@ -21,13 +21,14 @@ window.MALI_DATA = {
     profilePdf: "assets/docs/Mali-Creation-Company-Profile.pdf"
   },
 
-  /* Hero Slides — crisp full-bleed enhanced & verified photography (no blurred borders) */
+  /* Hero Slides — crisp full-bleed enhanced & verified photography + responsive mobile crops */
   heroSlides: [
     {
       kicker: "Established 2024 • Islandwide Sri Lanka",
       headlineLines: ["Making Brands", "Impossible to Ignore."],
       description: "Creative advertising and branding solutions crafted for businesses across Sri Lanka.",
       image: "assets/images/enhanced/fotora-studio-wood-slat-wall-sign.webp",
+      mobileImage: "assets/images/generated/mobile/hero-01-mobile.webp",
       alt: "FOTORA Studio custom 3D wall signage mounted on vertical timber slats",
       primaryCta: { label: "Explore Our Work", href: "portfolio.html" },
       secondaryCta: { label: "Request a Quote", href: "quote.html" },
@@ -38,6 +39,7 @@ window.MALI_DATA = {
       headlineLines: ["Signage That", "Stands Out."],
       description: "Custom illuminated signage and architectural branding built with precision.",
       image: "assets/images/enhanced/hope-storefront-3d-signboard.webp",
+      mobileImage: "assets/images/generated/mobile/hero-02-mobile.webp",
       alt: "HOPE Delkanda illuminated 3D storefront fascia signboard",
       primaryCta: { label: "Explore Our Work", href: "portfolio.html#signage-light-boards" },
       secondaryCta: { label: "Request a Quote", href: "quote.html" },
@@ -48,6 +50,7 @@ window.MALI_DATA = {
       headlineLines: ["Spaces That", "Tell Your Story."],
       description: "Creative exhibition stands and branded environments designed to connect with your audience.",
       image: "assets/images/enhanced/zydus-nu-d3-globac-exhibition-stall.webp",
+      mobileImage: "assets/images/generated/mobile/hero-03-mobile.webp",
       alt: "Zydus Healthcare custom corporate exhibition booth with halo-lit branding",
       primaryCta: { label: "Explore Our Work", href: "portfolio.html#exhibition-stands" },
       secondaryCta: { label: "Request a Quote", href: "quote.html" },
@@ -58,6 +61,7 @@ window.MALI_DATA = {
       headlineLines: ["Creating Memorable", "Experiences."],
       description: "Corporate events, product launches and brand activations brought to life.",
       image: "assets/images/gallery/checkmate-2026-mall-event-stage.webp",
+      mobileImage: "assets/images/generated/mobile/hero-04-mobile.webp",
       alt: "Checkmate 2026 Blitz Fiesta large-scale mall event stage setup",
       primaryCta: { label: "Explore Our Work", href: "portfolio.html#event-branding" },
       secondaryCta: { label: "Request a Quote", href: "quote.html" },
@@ -68,6 +72,7 @@ window.MALI_DATA = {
       headlineLines: ["Built to Perform", "On Any Stage."],
       description: "End-to-end design, workshop fabrication and islandwide on-site installation.",
       image: "assets/images/enhanced/abbott-exhibition-stall.webp",
+      mobileImage: "assets/images/generated/mobile/hero-05-mobile.webp",
       alt: "Abbott corporate exhibition stall featuring custom backlit displays",
       primaryCta: { label: "Explore Our Work", href: "portfolio.html#exhibition-stands" },
       secondaryCta: { label: "Request a Quote", href: "quote.html" },
