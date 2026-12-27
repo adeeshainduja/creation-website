@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+# Replace domain below once live on Cloudflare Workers Static Assets
+# Sitemap: https://<your-subdomain>.workers.dev/sitemap.xml
