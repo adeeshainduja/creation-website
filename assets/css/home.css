@@ -1,0 +1,950 @@
+/* ==========================================================================
+   MALI CREATION (PVT) LTD — Homepage Specific Styles
+   Closely adapts ColorMix homepage structure & visual cadence
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   SECTION 01 — Cinematic Full-Width Hero Slider
+   -------------------------------------------------------------------------- */
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: clamp(600px, 90vh, 840px);
+  background: var(--midnight);
+  color: var(--white);
+  overflow: hidden;
+}
+
+.hero-swiper,
+.hero-swiper .swiper-wrapper,
+.hero-swiper .swiper-slide {
+  width: 100%;
+  height: 100%;
+}
+
+.hero-slide {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.hero-slide-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero-slide-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.06);
+  transition: transform 6.5s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.swiper-slide-active .hero-slide-media img {
+  transform: scale(1);
+}
+
+.hero-slide-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(11, 11, 13, 0.86) 0%, rgba(11, 11, 13, 0.62) 48%, rgba(11, 11, 13, 0.28) 100%),
+    linear-gradient(180deg, rgba(11, 11, 13, 0.56) 0%, rgba(11, 11, 13, 0.08) 38%, rgba(11, 11, 13, 0.78) 100%);
+}
+
+.hero-slide-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--container-xl);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  padding-top: 40px;
+  padding-bottom: 90px;
+}
+
+.hero-copy {
+  max-width: 720px;
+}
+
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: 18px;
+}
+
+.hero-kicker-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand-red);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+html[data-lang="si"] .hero-title {
+  line-height: 1.24;
+}
+
+.hero-title {
+  font-size: var(--text-hero);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  overflow: hidden;
+}
+
+.hero-title span {
+  display: block;
+}
+
+.hero-desc {
+  margin-top: 20px;
+  font-size: clamp(1.02rem, 1.45vw, 1.25rem);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.86);
+  max-width: 560px;
+}
+
+.hero-actions {
+  margin-top: 32px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* First slide copy renders immediately visible for instant LCP */
+.hero-copy > * {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.45s var(--ease-out), transform 0.45s var(--ease-out);
+}
+
+.hero-slide:first-child .hero-copy > *,
+.swiper-slide-active .hero-copy > * {
+  opacity: 1;
+  transform: none;
+}
+
+.swiper-slide-active .hero-copy > *:nth-child(1) { transition-delay: 0.04s; }
+.swiper-slide-active .hero-copy > *:nth-child(2) { transition-delay: 0.10s; }
+.swiper-slide-active .hero-copy > *:nth-child(3) { transition-delay: 0.16s; }
+.swiper-slide-active .hero-copy > *:nth-child(4) { transition-delay: 0.22s; }
+
+/* Hero Controls (bottom bar inside hero, above overlapping 01/02/03 strip) */
+.hero-controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 108px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.hero-controls-inner {
+  max-width: var(--container-xl);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  pointer-events: auto;
+}
+
+.hero-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.hero-counter {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--white);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+
+.hero-counter .total {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.hero-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-dot {
+  width: 36px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.28);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  transition: width var(--t-fast);
+}
+
+.hero-dot.is-active {
+  width: 56px;
+}
+
+.hero-dot-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--brand-red);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+.hero-nav-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-ctrl-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(11, 11, 13, 0.45);
+  backdrop-filter: blur(8px);
+  color: var(--white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--t-fast), border-color var(--t-fast), transform var(--t-fast);
+}
+
+.hero-ctrl-btn:hover {
+  background: var(--brand-red);
+  border-color: var(--brand-red);
+  transform: scale(1.05);
+}
+
+.hero-ctrl-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* --------------------------------------------------------------------------
+   SIGNATURE 01. / 02. / 03. Overlapping Value Strip (ColorMix signature!)
+   -------------------------------------------------------------------------- */
+.pillars-overlap {
+  position: relative;
+  z-index: 15;
+  margin-top: -76px;
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  background: transparent;
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.pillar-card {
+  position: relative;
+  background: var(--midnight);
+  color: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 34px 32px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  transition: transform var(--t-base), border-color var(--t-base);
+}
+
+.pillar-card::before {
+  content: "";
+  position: absolute;
+  top: -70px;
+  right: -70px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: rgba(227, 6, 19, 0.16);
+  filter: blur(42px);
+  pointer-events: none;
+  transition: opacity var(--t-base);
+}
+
+.pillar-card:nth-child(2)::before {
+  background: rgba(255, 255, 255, 0.10);
+}
+
+.pillar-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(227, 6, 19, 0.48);
+}
+
+.pillar-num {
+  font-size: 2.85rem;
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.16);
+  letter-spacing: -0.04em;
+  margin-bottom: 16px;
+  transition: color var(--t-base);
+}
+
+.pillar-card:hover .pillar-num {
+  color: var(--brand-red);
+}
+
+.pillar-card h3 {
+  color: var(--white);
+  font-size: 1.32rem;
+  margin-bottom: 10px;
+}
+
+.pillar-card p {
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+/* --------------------------------------------------------------------------
+   SECTION 02 — Company Introduction ("Who We Are" Editorial Split)
+   -------------------------------------------------------------------------- */
+.intro-card {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.intro-logo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.intro-logo-badge img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.intro-logo-badge span {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.intro-content h2 {
+  font-size: clamp(1.95rem, 3.4vw, 2.95rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.intro-content p {
+  margin-top: 18px;
+  font-size: 1.03rem;
+  line-height: 1.72;
+  color: var(--text-body);
+}
+
+.intro-highlights {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-light);
+}
+
+.intro-hl-item strong {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--midnight);
+}
+
+.intro-hl-item span {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.intro-actions {
+  margin-top: 30px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.intro-visual {
+  position: relative;
+}
+
+.intro-visual-main {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  box-shadow: var(--shadow-lg);
+  background: var(--midnight);
+}
+
+.intro-visual-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.intro-visual:hover .intro-visual-main img {
+  transform: scale(1.04);
+}
+
+.intro-visual-caption {
+  position: absolute;
+  left: -20px;
+  bottom: 24px;
+  background: var(--midnight);
+  color: var(--white);
+  padding: 16px 22px;
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--brand-red);
+  box-shadow: var(--shadow-lg);
+  max-width: 240px;
+}
+
+.intro-visual-caption strong {
+  display: block;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.intro-visual-caption span {
+  font-size: 0.8rem;
+  color: var(--silver);
+}
+
+/* --------------------------------------------------------------------------
+   SECTION 03 — Our Services (ColorMix 3x3 Image Card Grid!)
+   -------------------------------------------------------------------------- */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  overflow: hidden;
+  transition: transform var(--t-base), box-shadow var(--t-base), border-color var(--t-base);
+}
+
+.bg-dark .service-card,
+.bg-dark-alt .service-card {
+  background: #14151A;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(227, 6, 19, 0.35);
+}
+
+.service-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.service-card-num {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--brand-red);
+  letter-spacing: 0.08em;
+}
+
+.service-card-arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--midnight);
+  transition: background var(--t-fast), border-color var(--t-fast), color var(--t-fast), transform var(--t-fast);
+}
+
+.bg-dark .service-card-arrow,
+.bg-dark-alt .service-card-arrow {
+  border-color: rgba(255, 255, 255, 0.16);
+  color: var(--white);
+}
+
+.service-card:hover .service-card-arrow {
+  background: var(--brand-red);
+  border-color: var(--brand-red);
+  color: var(--white);
+  transform: translate(2px, -2px);
+}
+
+.service-card-arrow svg {
+  width: 16px;
+  height: 16px;
+}
+
+.service-card h3 {
+  font-size: 1.32rem;
+  line-height: 1.25;
+  margin-bottom: 10px;
+}
+
+.service-card p {
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin-bottom: 22px;
+  flex-grow: 1;
+}
+
+.bg-dark .service-card p,
+.bg-dark-alt .service-card p {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.service-card-media {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--midnight);
+}
+
+.service-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s var(--ease-out);
+}
+
+.service-card:hover .service-card-media img {
+  transform: scale(1.06);
+}
+
+/* --------------------------------------------------------------------------
+   SECTION 04 — Featured Projects Editorial Grid
+   -------------------------------------------------------------------------- */
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 20px;
+}
+
+.featured-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--midnight);
+  display: block;
+  grid-column: span 4;
+  aspect-ratio: 4 / 3;
+}
+
+.featured-card--wide {
+  grid-column: span 8;
+  aspect-ratio: 16 / 9;
+}
+
+.featured-card--half {
+  grid-column: span 6;
+  aspect-ratio: 16 / 10;
+}
+
+.featured-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.featured-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 11, 13, 0.08) 25%, rgba(11, 11, 13, 0.72) 68%, rgba(11, 11, 13, 0.93) 100%);
+  transition: opacity var(--t-base);
+}
+
+.featured-card:hover img {
+  transform: scale(1.055);
+}
+
+.featured-card-body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 24px 26px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.featured-card-cat {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #FF8A91;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.featured-card-title {
+  color: var(--white);
+  font-size: clamp(1.15rem, 1.8vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.18;
+}
+
+.featured-card-meta {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.75);
+  margin-top: 4px;
+}
+
+.featured-card-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(8px);
+  color: var(--white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background var(--t-fast), border-color var(--t-fast), transform var(--t-fast);
+}
+
+.featured-card:hover .featured-card-icon {
+  background: var(--brand-red);
+  border-color: var(--brand-red);
+  transform: translate(2px, -2px);
+}
+
+.featured-card-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* --------------------------------------------------------------------------
+   SECTION 05 — Why Choose Us (Dark Editorial Band)
+   -------------------------------------------------------------------------- */
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px;
+}
+
+.why-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: var(--radius-md);
+  padding: 28px 22px;
+  transition: background var(--t-base), border-color var(--t-base), transform var(--t-base);
+}
+
+.why-card:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(227, 6, 19, 0.55);
+  transform: translateY(-4px);
+}
+
+.why-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-sm);
+  background: rgba(227, 6, 19, 0.14);
+  color: var(--brand-red);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.why-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.why-card h3 {
+  color: var(--white);
+  font-size: 1.08rem;
+  margin-bottom: 8px;
+}
+
+.why-card p {
+  font-size: 0.88rem;
+  line-height: 1.58;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* --------------------------------------------------------------------------
+   SECTION 06 — Trusted Clients (ColorMix Pill Bar + Clean Wordmark Grid + Marquee)
+   -------------------------------------------------------------------------- */
+.clients-action-pill {
+  max-width: 680px;
+  margin: 0 auto 44px;
+  background: var(--midnight);
+  color: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-md);
+}
+
+.clients-action-pill strong {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.clients-action-pill span {
+  font-size: 0.86rem;
+  color: var(--silver);
+}
+
+.clients-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14px;
+}
+
+.client-tile {
+  background: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  min-height: 92px;
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: transform var(--t-fast), border-color var(--t-fast), box-shadow var(--t-fast);
+}
+
+.client-tile:hover {
+  transform: translateY(-3px);
+  border-color: rgba(227, 6, 19, 0.42);
+  box-shadow: var(--shadow-md);
+}
+
+.client-tile-name {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--midnight);
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.client-tile-sector {
+  margin-top: 4px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Marquee Strip */
+.client-marquee {
+  margin-top: 40px;
+  overflow: hidden;
+  border-block: 1px solid var(--border-light);
+  padding-block: 16px;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+.client-marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 44px;
+  width: max-content;
+  animation: maliMarquee 32s linear infinite;
+}
+
+.client-marquee:hover .client-marquee-track {
+  animation-play-state: paused;
+}
+
+.client-marquee-item {
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--charcoal-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 44px;
+  white-space: nowrap;
+}
+
+.client-marquee-item::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand-red);
+}
+
+@keyframes maliMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* --------------------------------------------------------------------------
+   Homepage Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 1180px) {
+  .why-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .clients-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 980px) {
+  .pillars-grid,
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .intro-card {
+    grid-template-columns: 1fr;
+  }
+  .intro-visual-caption {
+    left: 16px;
+    bottom: 16px;
+  }
+  .featured-card,
+  .featured-card--wide,
+  .featured-card--half {
+    grid-column: span 6;
+    aspect-ratio: 4 / 3;
+  }
+  .why-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .hero-section {
+    height: clamp(560px, 84vh, 660px);
+  }
+  .hero-kicker {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    align-items: flex-start;
+  }
+  .hero-kicker-dot {
+    margin-top: 4px;
+  }
+  .hero-slide-content {
+    padding-top: 32px;
+    padding-bottom: 120px;
+  }
+  .hero-title {
+    font-size: clamp(2rem, 9vw, 2.75rem);
+  }
+  .hero-desc {
+    font-size: 0.96rem;
+    margin-top: 14px;
+  }
+  .hero-actions {
+    margin-top: 22px;
+    gap: 10px;
+  }
+  .hero-actions .btn-lg {
+    padding: 13px 20px;
+    font-size: 0.9rem;
+  }
+  .hero-controls {
+    bottom: 72px;
+  }
+  .hero-controls-inner {
+    gap: 10px;
+  }
+  .hero-progress-wrap {
+    gap: 10px;
+  }
+  .hero-dot {
+    width: 16px;
+  }
+  .hero-dot.is-active {
+    width: 28px;
+  }
+  .hero-ctrl-btn {
+    width: 36px;
+    height: 36px;
+  }
+  .pillars-overlap {
+    margin-top: -46px;
+  }
+  .pillars-grid,
+  .services-grid,
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+  .featured-card,
+  .featured-card--wide,
+  .featured-card--half {
+    grid-column: span 12;
+  }
+  .clients-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .clients-action-pill {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .intro-highlights {
+    grid-template-columns: 1fr 1fr;
+  }
+}
